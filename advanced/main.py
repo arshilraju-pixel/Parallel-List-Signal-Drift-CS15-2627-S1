@@ -5,3 +5,99 @@ expected = [
 received = [
     41, 67, 89, 6, 40, 40, 55, 4, 80, 26, 24, 21, 60, 59, 85, 98, 49, 53, 22, 28, 86, 47, 12, 21, 17, 39, 48, 33, 19, 50, 11, 86, 84, 62, 14, 41, 1, 71, 10, 83, 34, 82, 58, 8, 8, 46, 31, 4, 83, 58, 87, 100, 53, 21, 56, 53, 73, 22, 70, 14, 50, 101, 63, 20, 59, 3, 61, 5, 18, 58, 85, 68, 89, 55, 65, 50, 14, 104, 2, 1, 47, 27, 6, 88, 6, 43, 77, 13, 43, 66, 11, 93, 94, 53, 68, 6, 53, 36, 101, 81, 40, 12, 3, 63, 16, 14, 66, 103, 76, 50, 83, 35, 24, 9, 43, 11, 70, 21, 64, 13, 26, 72, 57, 10, 50, 84, 21, 27, 53, 7, 4, 58, 61, 19, 82, 3, 90, 10, 13, 67, 73, 27, 83, 80, 80, 32, 88, 61, 109, 30, 54, 70, 103, 92, 18, 80, 18, 96, 91, 76, 79, 67, 14, 76, 5, 83, 45, 35, 93, 18, 82, 78, 6, 61, 56, 15, 26, 88, 13, 81, 92, 59, 22, 54, 35, 76, 20, 56, 24, 15, 34, 77, 38, 34, 83, 86, 70, 48, 30, 29
 ]
+
+drift = []
+
+positive_drift = 0
+negative_drift = 0
+
+for i in range(len(expected)):
+
+    expected_value = expected[i]
+    received_value = received[i]
+
+    absolute_drift = abs(expected_value - received_value)
+
+    drift.append(absolute_drift)
+
+    print(f"Expected: {expected_value}")
+    print(f"Received: {received_value}")
+    print(f"Drift:    {absolute_drift}")
+    print()
+
+    if received_value > expected_value:
+        positive_drift += 1
+
+    elif received_value < expected_value:
+        negative_drift += 1
+
+total_drift = sum(drift)
+average_drift = total_drift / len(drift)
+
+print("==== Drift Summary ====")
+print(f"Total Drift: {total_drift}")
+print(f"Average Drift: {average_drift}")
+print()
+print("==== Drift Direction ====")
+print(f"Positive Drift: {positive_drift}")
+print(f"Negative Drift: {negative_drift}")
+
+
+while True:
+    try:
+        excellent_threshold = float(
+            input("Excellent Signal Threshold: ")
+        )
+
+        if excellent_threshold < 0:
+            print("Please enter a non-negative number.")
+
+        else:
+            break
+
+    except ValueError:
+        print("Invalid input. Please enter a number.")
+
+
+while True:
+    try:
+        acceptable_threshold = float(
+            input("Acceptable Signal Threshold: ")
+        )
+
+        if acceptable_threshold < 0:
+            print("Please enter a non-negative number.")
+
+        elif acceptable_threshold < excellent_threshold:
+            print("Acceptable threshold cannot be less than Excellent threshold.")
+
+        else:
+            break
+
+    except ValueError:
+        print("Invalid input. Please enter a number.")
+
+
+
+excellent = 0
+acceptable = 0
+poor = 0
+
+
+for value in drift:
+
+    if value <= excellent_threshold:
+        excellent += 1
+
+    elif value <= acceptable_threshold:
+        acceptable += 1
+
+    else:
+        poor += 1
+
+
+print()
+print("==== Signal Quality Results ====")
+print(f"Excellent: {excellent}")
+print(f"Acceptable: {acceptable}")
+print(f"Poor: {poor}")
